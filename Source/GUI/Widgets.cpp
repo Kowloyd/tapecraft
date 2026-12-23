@@ -110,6 +110,39 @@ void Knob::paint (Graphics& g)
     }
 }
 
+void Knob::tick (float)
+{
+    const float m = ctx.proc.getShared().modulatedNorm[(size_t) index].load (std::memory_order_relaxed);
+    if (std::abs (m - modValue) > 0.002f || (m < 0.f) != (modValue < 0.f))
+    {
+        modValue = m;
+        repaint();
+    }
+}
+
+void Knob::paintOverChildren (Graphics& g)
+{
+    if (modValue < 0.f) return;
+    // same geometry as TapecraftLookAndFeel::drawRotarySlider
+    const auto bounds = slider.getBounds().toFloat().reduced (2.f);
+    const float ringR = jmin (bounds.getWidth(), bounds.getHeight()) * 0.5f;
+    const auto c = bounds.getCentre();
+    const auto rp = slider.getRotaryParameters();
+    const float span = rp.endAngleRadians - rp.startAngleRadians;
+    const float aBase = rp.startAngleRadians + (float) slider.valueToProportionOfLength (slider.getValue()) * span;
+    const float aMod = rp.startAngleRadians + jlimit (0.f, 1.f, modValue) * span;
+
+    Path arc;
+    arc.addCentredArc (c.x, c.y, ringR * 1.04f, ringR * 1.04f, 0.f, jmin (aBase, aMod), jmax (aBase, aMod), true);
+    const auto col = theme::petrol.brighter (0.9f);
+    g.setColour (col.withAlpha (0.35f));
+    g.strokePath (arc, PathStrokeType (4.f, PathStrokeType::curved, PathStrokeType::rounded));
+    g.setColour (col);
+    g.strokePath (arc, PathStrokeType (1.6f, PathStrokeType::curved, PathStrokeType::rounded));
+    const Point<float> dot (c.x + ringR * 1.04f * std::sin (aMod), c.y - ringR * 1.04f * std::cos (aMod));
+    g.fillEllipse (dot.x - 2.5f, dot.y - 2.5f, 5.f, 5.f);
+}
+
 // ------------------------------------------------------------------------------------------
 Fader::Fader (UiContext& c, int paramIndex) : ctx (c), index (paramIndex)
 {

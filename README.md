@@ -9,7 +9,8 @@ vintage-industrial hardware face (1500 × 1000, scalable 50–150 %).
 Targets: **VST3, AU, Standalone** on Windows x64, macOS Intel / Apple Silicon / Universal, Linux x64.
 AAX is prepared as an optional target (requires the Avid AAX SDK and licence).
 
-> **Status:** Linux x64 build done (VST3 + Standalone), automated tests pass (0 failures).
+> **Status (v1.0.0):** Linux x64 build done (VST3 + Standalone), automated tests pass (0 failures) with GCC
+> and Clang. The final v1.0.0 additions (modulation ring, MIDI Program Change, packaging scripts) are not compiled yet.
 > Windows/macOS builds, plugin validators, DAW tests and listening calibration are still pending.
 > See `Documentation/STATUS.md` for an honest per-module status report.
 
@@ -36,6 +37,8 @@ TAPECRAFT/
 │   ├── Modulation/                Global modulation matrix (8 slots, 8 sources)
 │   └── GUI/                       LookAndFeel, widgets, meters, panels, Advanced View, preset browser
 ├── Tests/                         JUCE UnitTest console runner + tests (not yet executed)
+├── Tools/                         TapecraftDemo: offline demo-audio renderer + GUI screenshots
+├── Packaging/                     macOS sign/pkg/notarize, Windows Inno Setup, Linux install (not run)
 ├── Documentation/                 Architecture, signal flow, parameters, build, dependencies, latency, status, testing
 └── .github/workflows/             CI template (manual trigger only, not run)
 ```

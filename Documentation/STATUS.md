@@ -1,5 +1,15 @@
 # Implementation status report
 
+**Update 2026-12-23 — version 1.0.0 source completion (NOT compiled, per instruction):**
+* Added: live modulation ring on main-view knobs, MIDI Program Change → preset, release/packaging
+  scripts (macOS codesign + pkg + notarization, Windows Inno Setup, Linux install), CHANGELOG.
+* These additions were written after the last verified build and have **not been compiled yet**.
+  Everything else is the code that was built and tested on 2026-12-20/21.
+
+**Update 2026-12-21 — Clang check:** plugin (VST3) and tests also built with Clang 18 (the compiler
+family used on macOS): 0 errors, 226 warnings (mostly int→float conversions in GUI drawing code, harmless),
+tests 0 failures.
+
 **Update 2026-12-20 — Linux x64 build authorised and done:**
 * Configured and built with JUCE 8.0.15, GCC 13.3, CMake 3.28, Ninja: **VST3, Standalone, TapecraftTests,
   TapecraftDemo** — first compile had zero errors.
@@ -84,11 +94,12 @@ Expect a first compile pass to surface typos / API mismatches; the code was revi
 | Item | Status | Notes |
 |---|---|---|
 | Mod matrix: 8 sources, 8 slots, amount, polarity, sync, on/off, 62 destinations | Implemented — not validated | rates are per source (global), not per slot |
-| Modulation visual feedback | Partial | live source activity bars in the matrix page; knobs do not show modulated value |
+| Modulation visual feedback | Implemented — not compiled | main-view knobs show a petrol-blue ring from the set value to the live modulated value; matrix page shows source activity |
 | Morph A ↔ B | Implemented — not validated | knobs show the live set, the interpolated state is heard |
 | Randomize / Mutate / intensity / locks / scopes / undo | Implemented — not validated | one-level undo (toggles undo/redo) |
 | Presets: factory (26), user, save, save as, rename, delete, import, export, categories, search, favorites, prev/next | Implemented — not validated | |
-| MIDI Learn / Unlearn / CC assignment, automation | Implemented — not validated | MIDI program change not handled |
+| MIDI Learn / Unlearn / CC assignment, automation | Implemented — not validated | |
+| MIDI Program Change → preset | Implemented — not compiled | program n loads entry n of the preset list (factory first, then user) |
 
 ## GUI
 | Item | Status | Notes |
@@ -105,6 +116,7 @@ Expect a first compile pass to surface typos / API mismatches; the code was revi
 | Unit / integration tests (parameters, all engine × routing combinations, latency, feedback & granular safety, limiter, presets, state, SR/block changes, mono) | **Executed on Linux: 0 failures** |
 | CI template (GitHub Actions, manual trigger) | Written — never run |
 | pluginval / VST3 validator / auval | Not run |
+| Release scripts (macOS sign/pkg/notarize, Windows Inno Setup, Linux install) | Written — never run |
 
 ## Known limitations / risks to check first after authorisation
 1. Windows (MSVC) and macOS (Clang/Xcode) compilers have not seen the code yet.

@@ -35,6 +35,11 @@ void MidiLearn::processMidi (const juce::MidiBuffer& midi) noexcept
     for (const auto meta : midi)
     {
         const auto msg = meta.getMessage();
+        if (msg.isProgramChange())
+        {
+            pendingProgram.store (msg.getProgramChangeNumber(), std::memory_order_relaxed);
+            continue;
+        }
         if (! msg.isController()) continue;
         const int num = msg.getControllerNumber();
         const float val = (float) msg.getControllerValue() / 127.f;
@@ -62,6 +67,9 @@ void MidiLearn::processMidi (const juce::MidiBuffer& midi) noexcept
 
 void MidiLearn::timerCallback()
 {
+    const int program = pendingProgram.exchange (-1);
+    if (program >= 0 && onProgramChange) onProgramChange (program);
+
     int s1, n1, s2, n2;
     const int ready = fifo.getNumReady();
     if (ready == 0) return;

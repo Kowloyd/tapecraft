@@ -75,3 +75,11 @@ cmake --build build --target TapecraftTests
 
 * Steinberg VST3 validator, `pluginval` (strictness 10), `auval` on macOS.
 * Manual DAW checks: Logic Pro, Cubase, Reaper, Ableton Live, Bitwig, Studio One (see `TESTING.md`).
+
+## Release packaging (scripts written, not run)
+
+| Platform | Script | Result |
+|---|---|---|
+| macOS | `Packaging/macos/build_sign_notarize.sh` | Universal build, tests, codesign (hardened runtime), signed `.pkg`, notarization + staple. Needs `DEV_ID_APP`, `DEV_ID_INSTALL`, `NOTARY_PROFILE`. |
+| Windows | `Packaging/windows/TAPECRAFT.iss` | Inno Setup 6 installer (VST3 to Common Files\VST3, Standalone to Program Files). Build first, optionally sign with `signtool`. |
+| Linux | `Packaging/linux/install.sh` | Copies an existing build to `~/.vst3` and `~/.local/bin`. |

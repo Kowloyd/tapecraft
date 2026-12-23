@@ -5,6 +5,7 @@
 #include <array>
 #include <cmath>
 #include <juce_core/juce_core.h>
+#include "Parameters.h"
 
 namespace tc
 {
@@ -71,6 +72,14 @@ struct ScopeFifo
 
 struct SharedState
 {
+    SharedState()
+    {
+        for (auto& m : modulatedNorm) m.store (-1.f);
+    }
+
+    // Normalized effective value of every modulated parameter (-1 = not modulated). Written per control block.
+    std::array<std::atomic<float>, kNumParams> modulatedNorm;
+
     StereoMeter engineMeters[3];
     StereoMeter master;
     StereoMeter classicVU;

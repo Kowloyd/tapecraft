@@ -13,11 +13,19 @@ struct UiContext
     juce::RangedAudioParameter& p (int index) const { return *proc.param (index); }
 };
 
+// Components refreshed by the editor's 30 Hz timer.
+class Animated
+{
+public:
+    virtual ~Animated() = default;
+    virtual void tick (float dtSeconds) = 0;
+};
+
 // Right-click menu shared by all parameter widgets: MIDI Learn / Unlearn, Randomize lock, default, advanced.
 void showParameterMenu (UiContext& ctx, int paramIndex, juce::Component* target);
 
 // ------------------------------------------------------------------------------------------
-class Knob : public juce::Component, public juce::SettableTooltipClient
+class Knob : public juce::Component, public juce::SettableTooltipClient, public Animated
 {
 public:
     enum Size { Tiny, Small, Medium, Large };   // Tiny = knob only (send matrix)
@@ -27,11 +35,14 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
     void mouseDown (const juce::MouseEvent&) override;
+    void paintOverChildren (juce::Graphics&) override;   // live modulation ring
+    void tick (float) override;
     juce::Slider& getSlider() noexcept { return slider; }
 
 private:
     UiContext& ctx;
     int index;
+    float modValue = -1.f;                               // normalized modulated value, -1 = not modulated
     juce::String label, loText, hiText;
     Size size;
     juce::Slider slider;

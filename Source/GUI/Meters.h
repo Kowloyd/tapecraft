@@ -6,13 +6,6 @@
 namespace tc
 {
 
-class Animated
-{
-public:
-    virtual ~Animated() = default;
-    virtual void tick (float dtSeconds) = 0;
-};
-
 // Analog VU meter with 300 ms ballistics (reads RMS).
 class VUMeter : public juce::Component, public Animated
 {

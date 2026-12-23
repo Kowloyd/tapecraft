@@ -17,6 +17,12 @@ TapecraftProcessor::TapecraftProcessor()
         [this] (juce::ValueTree& t) { saveExtra (t); },
         [this] (const juce::ValueTree& t) { loadExtra (t); });
 
+    // MIDI Program Change n loads preset n of the preset list (factory presets first, then user presets)
+    midiLearn->onProgramChange = [this] (int program)
+    {
+        if (program < presets->entries().size()) presets->loadIndex (program);
+    };
+
     experimental.setSharedState (&shared);
     cinema.setSharedState (&shared);
     router.setEngines (&classic, &experimental, &cinema);
@@ -30,6 +36,7 @@ TapecraftProcessor::TapecraftProcessor()
 TapecraftProcessor::~TapecraftProcessor()
 {
     cancelPendingUpdate();
+    midiLearn->onProgramChange = nullptr;
     apvts.removeParameterListener ("oversampling", this);
     apvts.removeParameterListener ("low_latency", this);
 }
@@ -154,6 +161,12 @@ void TapecraftProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
 
         modMatrix.process (bridge, ctx, inPeak, lastMixPeak, midiLearn->ccValues(), modOffsets.data(), n, &shared);
         bridge.update (values, modOffsets.data());
+        if (pos == 0)
+            for (int dst : modDestinations())
+                if (dst >= 0)
+                    shared.modulatedNorm[(size_t) dst].store (modOffsets[(size_t) dst] != 0.f
+                                                                  ? bridge.parameter (dst)->convertTo0to1 (values[dst]) : -1.f,
+                                                              std::memory_order_relaxed);
 
         sends.clear (n);
         router.process (inL.data(), inR.data(), mixL.data(), mixR.data(), sends, n, ctx);

@@ -30,6 +30,9 @@ public:
     void processMidi (const juce::MidiBuffer& midi) noexcept;
     const std::array<std::atomic<float>, 128>& ccValues() const noexcept { return cc; }
 
+    // MIDI Program Change -> called on the message thread with the program number (0..127).
+    std::function<void (int)> onProgramChange;
+
 private:
     void timerCallback() override;
 
@@ -37,6 +40,7 @@ private:
     std::array<std::atomic<int>, 128> map;
     std::array<std::atomic<float>, 128> cc;
     std::atomic<int> learnTarget { -1 };
+    std::atomic<int> pendingProgram { -1 };
 
     static constexpr int kFifo = 512;
     juce::AbstractFifo fifo { kFifo };
