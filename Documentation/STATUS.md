@@ -1,6 +1,15 @@
 # Implementation status report
 
-**Update 2026-12-23 — version 1.0.0 source completion (NOT compiled, per instruction):**
+**Update 2026-12-23 — v1.0.0 built and tested on Windows x64 and Linux x64:**
+* Linux x64 (local, GCC 13.3): all targets built, 0 errors; TapecraftTests 0 failures.
+* GitHub Actions run 51396859547 (commit 431960a): **Windows x64** (Visual Studio 18 / MSVC 14.52) and
+  **Linux x64** (Ubuntu 22.04, full system dependencies): VST3 + Standalone + tests built, 0 errors;
+  TapecraftTests **0 failures on both**. Artefacts: `TAPECRAFT-Windows-x64`, `TAPECRAFT-Linux-x64`.
+* macOS intentionally not built (by decision). Windows/Linux still need pluginval, DAW tests and listening.
+* The v1.0.0 additions listed below are therefore now compiled and covered by the automated tests on
+  Windows and Linux (the modulation ring is GUI drawing and has not been looked at visually yet).
+
+**Update 2026-12-23 — version 1.0.0 source completion:**
 * Added: live modulation ring on main-view knobs, MIDI Program Change → preset, release/packaging
   scripts (macOS codesign + pkg + notarization, Windows Inno Setup, Linux install), CHANGELOG.
 * These additions were written after the last verified build and have **not been compiled yet**.
@@ -114,7 +123,7 @@ Expect a first compile pass to surface typos / API mismatches; the code was revi
 | Item | Status |
 |---|---|
 | Unit / integration tests (parameters, all engine × routing combinations, latency, feedback & granular safety, limiter, presets, state, SR/block changes, mono) | **Executed on Linux: 0 failures** |
-| CI template (GitHub Actions, manual trigger) | Written — never run |
+| CI (GitHub Actions, manual trigger, Windows x64 + Linux x64) | **Run: both green** |
 | pluginval / VST3 validator / auval | Not run |
 | Release scripts (macOS sign/pkg/notarize, Windows Inno Setup, Linux install) | Written — never run |
 

@@ -7,10 +7,12 @@ morphing, randomization, MIDI learn and a complete preset system. The GUI is a c
 vintage-industrial hardware face (1500 × 1000, scalable 50–150 %).
 
 Targets: **VST3, AU, Standalone** on Windows x64, macOS Intel / Apple Silicon / Universal, Linux x64.
+Built binaries: GitHub → Actions → *TAPECRAFT build* → latest run → Artifacts.
 AAX is prepared as an optional target (requires the Avid AAX SDK and licence).
 
-> **Status (v1.0.0):** Linux x64 build done (VST3 + Standalone), automated tests pass (0 failures) with GCC
-> and Clang. The final v1.0.0 additions (modulation ring, MIDI Program Change, packaging scripts) are not compiled yet.
+> **Status (v1.0.0):** builds on **Windows x64** (MSVC) and **Linux x64** (GCC; Clang also checked);
+> automated tests pass on both (0 failures). macOS is prepared but not built. Plugin validators, DAW tests
+> and listening calibration are still pending.
 > Windows/macOS builds, plugin validators, DAW tests and listening calibration are still pending.
 > See `Documentation/STATUS.md` for an honest per-module status report.
 

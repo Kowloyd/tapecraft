@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.0.0 — 2026-12-23 (source; not compiled after these changes)
+## 1.0.0 — 2026-12-23
+- Built and tested on Windows x64 (MSVC, GitHub Actions) and Linux x64: 0 errors, tests 0 failures.
+- CI: Windows + Linux only, newest installed Visual Studio.
 - Live modulation ring on main-view knobs (set value → modulated value).
 - MIDI Program Change selects presets (factory first, then user presets).
 - Release scripts: macOS (codesign, pkg, notarization), Windows (Inno Setup), Linux (install).
